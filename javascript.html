@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Learn about JavaScript - the programming language that makes websites interactive and dynamic with features like animations, form validation, and real-time updates."/>
+    <meta name="Keywords" content="JavaScript, JS, web development, front-end programming, interactive websites, DOM manipulation">
+    <meta name="author" content="Kismat Pokharel">
+    <meta name="copyright" content="Copyright © 2025" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- favicon for portfolio -->
+    <link rel="shortcut icon" href="assests/images/favicon.png" type="image/x-icon">
+    <title>JavaScript - Portfolio</title>
+    <style>
+      :root {
+        --primary: #4e54c8;
+        --secondary: #8f94fb;
+        --accent: #ff6b6b;
+        --dark: #2c2c54;
+        --light: #f7f7f7;
+        --success: #26de81;
+      }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+        background-color: #fafafa;
+        padding-top: 76px;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Roboto Slab', serif;
+        font-weight: 600;
+      }
+      
+      /* Navbar styling */
+      .navbar {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+        padding: 0.5rem 1rem;
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+      }
+      
+      .navbar-brand img {
+        transition: transform 0.3s ease;
+      }
+      
+      .navbar-brand:hover img {
+        transform: rotate(5deg);
+      }
+      
+      .nav-link {
+        position: relative;
+        margin: 0 5px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: white;
+        transition: width 0.3s ease;
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      
+      .nav-link.active {
+        font-weight: 600;
+      }
+      
+      .btn-outline-warning {
+        border-color: #ffd166;
+        color: #ffd166;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-outline-warning:hover {
+        background-color: #ffd166;
+        color: var(--dark);
+        transform: translateY(-2px);
+      }
+      
+      /* Page title section */
+      .page-title {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(78, 84, 200, 0.2);
+        overflow: hidden;
+        position: relative;
+        margin-top: 20px;
+        margin-bottom: 50px;
+      }
+      
+      .page-title::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 1500'%3E%3Cdefs%3E%3CradialGradient id='a' gradientUnits='objectBoundingBox'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='1' stop-color='%23FFFFFF' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' opacity='.2' d='M1340.37 118极速赛车开奖结果查询6.7c-93.85 115.87-320.35 25.09-305.16-147.86-170.21 183.71-90.14 420.38 133.32 420.38 223.19 0 352.49-344.56 171.84-272.52z'/%3E%3C/svg%3E");
+        background-size: contain;
+        opacity: 0.1;
+        animation: rotate 30s linear infinite;
+        z-index: 0;
+      }
+      
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      
+      .page-title .container {
+        position: relative;
+        z-index: 1;
+      }
+      
+      /* Content section */
+      .content-section {
+        padding: 40px 0;
+      }
+      
+      .js-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-top: 5px solid var(--primary);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 30px;
+      }
+      
+      .js-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background: linear-gradient(to bottom, rgba(78, 84, 200, 0.1), transparent);
+        transition: height 0.5s ease;
+        z-index: 0;
+      }
+      
+      .js-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .js-card:hover::before {
+        height: 100%;
+      }
+      
+      .js-card h2 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+      }
+      
+      .js-card h3 {
+        color: var(--dark);
+        margin: 25px 0 15px;
+        position: relative;
+        z-index: 1;
+      }
+      
+      .js-card p {
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 1;
+      }
+      
+      .js-card .btn {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        padding: 8px 20px;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+      }
+      
+      .js-card .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(78, 84, 200, 0.3);
+      }
+      
+      .feature-list {
+        list-style-type: none;
+        padding-left: 0;
+      }
+      
+      .feature-list li {
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 30px;
+      }
+      
+      .feature-list li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--success);
+        font-weight: bold;
+      }
+      
+      .code-example {
+        background-color: #2c2c54;
+        color: #f7f7f7;
+        border-radius: 10px;
+        padding: 20px;
+        font-family: monospace;
+        margin: 20px 0;
+        overflow-x: auto;
+      }
+      
+      .js-keyword {
+        color: #ff6b6b;
+      }
+      
+      .js-function {
+        color: #26de81;
+      }
+      
+      .js-variable {
+        color: #ffd166;
+      }
+      
+      .js-comment {
+        color: #8f94fb;
+      }
+      
+      .js-string {
+        color: #ffd166;
+      }
+      
+      /* JavaScript Demo Box */
+      .js-demo {
+        border: 1px solid #e9ecef;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        background-color: #f8f9fa;
+      }
+      
+      .demo-box {
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        text-align: center;
+      }
+      
+      .interactive-demo {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .counter-box {
+        background-color: var(--dark);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        margin: 10px 0;
+      }
+      
+      .counter-btn {
+        background: var(--accent);
+        border: none;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+        margin: 0 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .counter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+      
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, var(--dark) 0%, #40407a 100%);
+        color: white;
+        padding-top: 50px;
+      }
+      
+      .footer-links h6 a {
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      
+      .footer-links h6 a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent);
+        transition: width 0.3s ease;
+      }
+      
+      .footer-links h6 a:hover {
+        color: var(--accent);
+      }
+      
+      .footer-links h6 a:hover::after {
+        width: 100%;
+      }
+      
+      .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        margin: 0 5px;
+        transition: all 0.3s ease;
+      }
+      
+      .social-icons a:hover {
+        background: var(--accent);
+        transform: translateY(-3px);
+      }
+      
+      .footer-copyright {
+        background: rgba(0, 0, 0, 0.2);
+      }
+      
+      .footer-copyright a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      
+      /* Back to top button */
+      .top-move {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        box-shadow: 0 4极速赛车开奖结果查询px 15px rgba(78, 84, 200, 0.3);
+        transition: all 0.3s ease;
+        position: fixed;
+        right: 19px;
+        z-index: 100;
+        text-align: center;
+        bottom: 48px;
+        border-radius: 50%;
+        height: 60px;
+        width: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .top-move a {
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        text-decoration: none;
+      }
+      
+      .top-move a i {
+        font-size: 2rem;
+      }
+      
+      .top-move:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(78, 84, 200, 0.4);
+      }
+      
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .js-card {
+          margin-bottom: 30px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .content-section {
+          padding: 30px 0;
+        }
+      }
+    </style>
+  </head>
+<body>
+<!-- navbar start -->
+ <nav class="navbar navbar-expand-lg fixed-top navbar-dark text-light fs-4">
+   <div class="container-fluid">
+     <a class="navbar-brand fs-4 fw-bold" href="#">
+      <img src="assests/images/logo.png" alt="" width="70px" class="rounded-3">
+      Portfolio</a>
+     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+       <span class="navbar-toggler-icon"></span>
+     </button>
+     <div class="collapse navbar-collapse" id="navbarSupportedContent">
+       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+         <li class="nav-item">
+           <a class="nav-link" aria-current="page" href="index.html">Home</a>
+         </li>
+         <li class="nav-item">
+           <a class="nav-link" href="fullstack.html">What is full stack?</a>
+         </li>
+         <li class="nav-item">
+           <a class="nav-link" href="html.html">HTML</a>
+         </li>
+          <li class="nav-item">
+           <a class="nav-link" href="css.html">CSS</a>
+         </li>
+          <li class="nav-item">
+           <a class="nav-link active" href="javascript.html">Javascript</a>
+         </li>
+          <li class="nav-item">
+           <a class="nav-link" href="bootstrap.html">Bootstrap</a>
+         </li>
+        <!-- end -->
+       </ul>
+
+     </div>
+   </div>
+ </nav>
+<!-- navbar end -->
+<!-- title start -->
+ <div class="container page-title">
+    <div class="py-5 text-light text-center">
+      <h1 class="display-5 fw-bold">JavaScript</h1>
+      <p class="lead">The Programming Language of the Web</p>
+    </div>
+ </div>
+<!-- title end -->
+<!--content start-->
+<div class="container content-section">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="js-card">
+        <h2>What is JavaScript?</h2>
+        <p>
+          JavaScript is a high-level, interpreted programming language that conforms to the ECMAScript specification. It is a language that is also characterized as dynamic, weakly typed, prototype-based and multi-paradigm.
+        </p>
+        <p>
+          Alongside HTML and CSS, JavaScript is one of the core technologies of the World Wide Web. JavaScript enables interactive web pages and is an essential part of web applications. The vast majority of websites use it for client-side page behavior, and all major web browsers have a dedicated JavaScript engine to execute it.
+        </p>
+        
+        <h3>JavaScript Basics</h3>
+        <p>Here's a simple example of JavaScript code:</p>
+        
+        <div class="code-example">
+          <span class="js-comment">// Variables and data types</span><br>
+          <span class="js-keyword">let</span> <span class="js-variable">message</span> = <span class="js-string">"Hello, World!"</span>;<br>
+          <span class="js-keyword">const</span> <span class="js-variable">pi</span> = 3.14159;<br>
+          <span class="js-keyword">var</span> <span class="js-variable">isActive</span> = <span class="js-keyword">true</span>;<br><br>
+          
+          <span class="js-comment">// Function definition</span><br>
+          <span class="js-keyword">function</span> <span class="js-function">greet</span>(<span class="js-variable">name</span>) {<br>
+          &nbsp;&nbsp;<span class="js-keyword">return</span> <span class="js-string">"Hello, "</span> + <span class="js-variable">name</span> + <span class="js-string">"!"</span>;<br>
+          }<br><br>
+          
+          <span class="js-comment">// Function call</span><br>
+          <span class="js-keyword">let</span> <span class="js-variable">greeting</span> = <span class="js-function">greet</span>(<span class="js-string">"JavaScript Developer"</span>);<br>
+          <span class="js-function">console</span>.<span class="js-function">log</span>(<span class="js-variable">greeting</span>);
+        </div>
+        
+        <h3>DOM Manipulation</h3>
+        <p>JavaScript can manipulate the Document Object Model (DOM):</p>
+        
+        <div class="code-example">
+          <span class="js-comment">// Changing text content</span><br>
+          <span class="js-function">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">"demo"</span>).<span class="js-variable">innerHTML</span> = <span class="js-string">"Hello JavaScript!"</span>;<br><br>
+          
+          <span class="js-comment">// Handling events</span><br>
+          <span class="js-function">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">"myBtn"</span>).<span class="js-function">addEventListener</span>(<span class="js-string">"click"</span>, <span class="js-keyword">function</span>() {<br>
+          &nbsp;&nbsp;<span class="js-function">alert</span>(<span class="js-string">"Button clicked!"</span>);<br>
+          });
+        </div>
+        
+        <a class="btn mt-3" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">JavaScript Documentation</a>
+      </div>
+      
+      <div class="js-card">
+        <h2>JavaScript Demo</h2>
+        <p>Try these interactive JavaScript examples:</p>
+        
+        <h3>Click Counter</h3>
+        <div class="js-demo">
+          <div class="counter-box">
+            <h4 id="click-count">0</h4>
+            <p>Clicks</p>
+          </div>
+          <button class="counter-btn" onclick="incrementCount()">Click Me!</button>
+          <button class="counter-btn" onclick="resetCount()">Reset</button>
+        </div>
+        
+        <h3>Color Changer</h3>
+        <div class="js-demo">
+          <div id="color-box" class="demo-box interactive-demo" onclick="changeColor()">
+            Click me to change color!
+          </div>
+        </div>
+        
+        <h3>Current Time</h3>
+        <div class="js-demo">
+          <div class="counter-box">
+            <h4 id="current-time">00:00:00</h4>
+          </div>
+          <button class="counter-btn" onclick="startClock()">Start Clock</button>
+          <button class="counter-btn" onclick="stopClock()">Stop Clock</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="js-card">
+        <h2>JavaScript Features</h2>
+        <p>Modern JavaScript includes powerful features for web development:</p>
+        <ul class="feature-list">
+          <li>DOM manipulation</li>
+          <li>Event handling</li>
+          <li>Asynchronous programming (Promises, async/await)</li>
+          <li>ES6+ features (arrow functions, destructuring, modules)</li>
+          <li>Object-oriented programming</li>
+          <li>Functional programming</li>
+          <li>Client-side storage</li>
+          <li>API integration</li>
+        </ul>
+      </div>
+      
+      <div class="js-card">
+        <h2>JavaScript Frameworks</h2>
+        <p>Popular JavaScript frameworks and libraries:</p>
+        <ul class="feature-list">
+          <li>React</li>
+          <li>Angular</li>
+          <li>Vue.js</li>
+          <li>Node.js (runtime environment)</li>
+          <li>Express.js</li>
+          <li>jQuery</li>
+          <li>Svelte</li>
+        </ul>
+      </div>
+      
+      <div class="js-card">
+        <h2>Learning Resources</h2>
+        <p>To master JavaScript, consider these resources:</p>
+        <ul class="feature-list">
+          <li>MDN Web Docs JavaScript guide</li>
+          <li>JavaScript.info modern tutorial</li>
+          <li>FreeCodeCamp's JavaScript certification</li>
+          <li>Codecademy's JavaScript course</li>
+          <li>Eloquent JavaScript book</li>
+          <li>You Don't Know JS book series</li>
+        </ul>
+        <a class="btn mt-3" href="#">Explore Resources</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!--content end-->
+<!-- Footer -->
+<footer class="page-footer font-small indigo">
+
+  <!-- Footer Links -->
+  <div class="container-fluid">
+
+    <!-- Grid row-->
+    <div class="row text-center d-flex justify-content-center pt-5 mb-3 footer-links">
+
+      <!-- Grid column -->
+      <div class="col-md-2 mb极速赛车开奖结果查询-3">
+        <h6 class="text-uppercase font-weight-bold">
+          <a href="index.html">Home</a>
+        </h6>
+      </div>
+      <!-- Grid column -->
+
+      <!-- Grid column -->
+      <div class="col-md-2 mb-3">
+        <h6 class="text-uppercase font-weight-bold">
+          <a href="fullstack.html">What is full stack?</a>
+        </h6>
+      </div>
+      <!-- Grid column -->
+
+      <!-- Grid column -->
+      <div class="col-md-2 mb-3">
+        <h6 class="text-uppercase font-weight-bold">
+          <a href="css.html">CSS</a>
+        </h6>
+      </div>
+      <!-- Grid column -->
+
+      <!-- Grid column -->
+      <div class="col-md-2 mb-3">
+        <h6 class="text-uppercase font-weight-bold">
+          <a href="bootstrap.html">Bootstrap</a>
+        </h6>
+      </div>
+      <!-- Grid column -->
+
+      <!-- Grid column -->
+      <div class="col-md-2 mb-3">
+        <h6 class="text-uppercase font-weight-bold">
+          <a href="javascript.html">Javascript</a>
+        </h6>
+      </div>
+      <!-- Grid column -->
+
+    </div>
+    <!-- Grid row-->
+    <hr class="rgba-white-light" style="margin: 0 15%;">
+
+    <!-- Grid row-->
+    <div class="row d-flex text-center justify-content-center mb-md-0 mb-4">
+
+      <!-- Grid column -->
+      <div class="col-md-8 col-12 mt-5">
+        <p style="line-height: 1.7rem">
+          All &copy; rights reserved @ 2025. This portfolio showcases modern web development technologies and best practices.
+        </p>
+      </div>
+      <!-- Grid column -->
+
+    </div>
+    <!-- Grid row-->
+    <hr class="clearfix d-md-none rgba-white-light" style="margin: 10% 15%;">
+
+    <!-- Grid row-->
+    <div class="row pb-3">
+
+      <!-- Grid column -->
+      <div class="col-md-12">
+
+        <div class="mb-5 text-center social-icons">
+
+          <!-- Facebook -->
+          <a class="fb-ic" href="#">
+            <i class="fab fa-facebook-f fa-lg white-text mr-4"> </i>
+          </a>
+          <!-- Twitter -->
+          <a class="tw-ic" href="#">
+            <i class="fab fa-twitter fa-lg white-text mr-4"> </i>
+          </a>
+          
+          <!--Linkedin -->
+          <a class="li-ic" href="#">
+            <i class="fab fa-linkedin-in fa-lg white-text mr-4"> </i>
+          </a>
+
+          <!--Instagram-->
+          <a class="ins-ic" href="#">
+            <i class="fab fa-instagram fa-lg white-text mr-4"> </i>
+          </a>
+         
+          <!--whatsapp-->
+          <a class="ins-ic" href="https://wa.me/9779846164663">
+            <i class="fab fa-whatsapp fa-lg white-text mr-4"> </i>
+          </a>
+        </div>
+
+      </div>
+      <!-- Grid column -->
+
+    </div>
+    <!-- Grid row-->
+
+  </div>
+  <!-- Footer Links -->
+
+  <!-- Copyright -->
+  <div class="footer-copyright text-center py-3">Powered By:
+    <a href="#"> Kismat Pokharel</a>
+  </div>
+  <!-- Copyright -->
+
+</footer>
+<!-- Footer -->
+<div class="top-move d-none" id="move-top">
+  <a href="#"><i class="fa fa-arrow-up"></i></a>
+</div>
+
+<script>
+// JavaScript for interactive demos
+let clickCount = 0;
+let clockInterval;
+
+// Click counter functions
+function incrementCount() {
+  clickCount++;
+  document.getElementById('click-count').textContent = clickCount;
+}
+
+function resetCount() {
+  clickCount = 0;
+  document.getElementById('click-count').textContent = clickCount;
+}
+
+// Color changer function
+function changeColor() {
+  const colors = ['#4e54c8', '#8f94fb', '#ff6b6b', '#26de81', '#ffd166', '#2c2c54'];
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+  document.getElementById('color-box').style.background = randomColor;
+}
+
+// Clock functions
+function startClock() {
+  clockInterval = setInterval(updateTime, 1000);
+  updateTime();
+}
+
+function stopClock() {
+  clearInterval(clockInterval);
+}
+
+function updateTime() {
+  const now = new Date();
+  const timeString = now.toLocaleTimeString();
+  document.getElementById('current-time').textContent = timeString;
+}
+
+// scroll functions
+$(window).scroll(function(e) {
+  // Show/hide back to top button
+  $('#move-top')[$('html, body').scrollTop() > 150 ? 'removeClass' : 'addClass']('d-none');
+  
+  // Add shadow to navbar when scrolled
+  $('.navbar')[$('html, body').scrollTop() > 10 ? 'addClass' : 'removeClass']('navbar-shadow');
+})
+
+// Smooth scrolling for back to top
+$('#move-top a').on('click', function(e) {
+  e.preventDefault();
+  $('html, body').animate({scrollTop: 0}, 800);
+});
+</script>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js" integrity="sha384-KsvD1yqQ1/1+IA7gi3P0tyJcT3vR+NdBTt13hSJ2lnve8agRGXTTyNaBYmCR/Nwi" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js" integrity="sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG" crossorigin="anonymous"></script>
+</body>
+</html>
